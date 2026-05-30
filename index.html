@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コースター入稿用 PNG 変換ツール</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header class="topbar">🎨 イラスト → コースター PNG 変換</header>
+  <main class="container">
+    <section class="hero">
+      <h1>イラストを送る ➡️ コースターができる ✨</h1>
+      <p>すごい・簡単・たのしい コースター入稿用 PNG ジェネレーター</p>
+    </section>
+
+    <section class="panel">
+      <h2>📤 ① 画像をアップロード</h2>
+      <label id="dropzone" class="drop">
+        <input id="file" type="file" accept="image/png,image/jpeg,image/bmp,image/webp,image/svg+xml,.psd" hidden>
+        <strong>ここに画像をドロップ</strong>
+        または <span class="link">ファイルを選ぶ</span>
+        <small>PNG / JPG / BMP / WEBP (10MBまで) / SVG / PSD (50MBまで)</small>
+      </label>
+      <div id="filename" class="filename"></div>
+    </section>
+
+    <section class="panel">
+      <h2>⭕ ② 形状を選ぶ</h2>
+      <div class="shape-pick">
+        <label class="sel"><input type="radio" name="shape" value="square" checked><span>⬛ スクエア<br><small>85×85mm</small></span></label>
+        <label><input type="radio" name="shape" value="circle"><span>⭕ サークル<br><small>φ90mm</small></span></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>👀 ③ プレビュー</h2>
+      <div class="preview-grid">
+        <div class="preview-cell"><canvas id="pv-before"></canvas><div class="label">Before</div><div class="sublabel">入稿元</div></div>
+        <div class="preview-cell"><canvas id="pv-after"></canvas><div class="label">After</div><div class="sublabel">提出される PNG</div></div>
+        <div class="preview-cell"><canvas id="pv-burn"></canvas><div class="label">焼け色イメージ</div><div class="sublabel">★ 目安</div></div>
+      </div>
+      <div id="warn" class="warn hidden"></div>
+      <div id="spec" class="spec-info">画像を選ぶと仕様準拠状況を表示します</div>
+    </section>
+
+    <section class="panel">
+      <h2>⚙️ ④ 仕上がり調整</h2>
+      <div class="slider-row"><label>明るさ</label><input id="brightness" type="range" value="0" min="-50" max="50"><span id="brightness-v" class="val">0</span></div>
+      <div class="slider-row"><label>コントラスト</label><input id="contrast" type="range" value="10" min="-50" max="50"><span id="contrast-v" class="val">+10</span></div>
+      <div class="slider-row"><label>ガンマ</label><input id="gamma" type="range" value="100" min="50" max="200"><span id="gamma-v" class="val">1.0</span></div>
+      <div class="dither-pick" id="dither-pick">
+        <button data-d="floyd-steinberg" class="sel">Floyd-Steinberg</button>
+        <button data-d="atkinson">Atkinson</button>
+        <button data-d="ordered">Ordered</button>
+      </div>
+      <div class="hint">画像の特性に応じて自動で最適な手法が選ばれます。手動で上書きも可能</div>
+    </section>
+
+    <button id="dl" class="btn" disabled>⬇️ ⑤ コースター入稿用 PNG をダウンロード</button>
+
+    <footer class="footer">
+      <small>© AirSoftWare · MIT License · <a href="https://github.com/airsoftwaredev-alt/coaster-grayscale" target="_blank">GitHub</a></small>
+    </footer>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
